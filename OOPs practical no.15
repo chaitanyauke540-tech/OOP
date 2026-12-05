@@ -1,0 +1,61 @@
+#include <iostream>
+#include <fstream>
+#include <string>
+
+using namespace std;
+
+int main() {
+    string choice, text;
+    fstream file;
+
+    // Display file operation menu
+    cout << "1. Create file\n";
+    cout << "2. Update file\n";
+    cout << "3. Read file\n";
+    cout << "Enter your choice: ";
+    getline(cin, choice);
+
+    // Open file in the requested mode
+    if (choice == "1" || choice == "2") {
+        cout << "Enter text: ";
+        if (!getline(cin, text)) {
+            return 1;
+        }
+
+        if (choice == "1") {
+            file.open("document.txt", ios::out);   // Creates or overwrites the file
+        } else {
+            file.open("document.txt", ios::app);   // Appends to the end of the file
+        }
+    } else if (choice == "3") {
+        file.open("document.txt", ios::in);        // Opens the file for reading
+    } else {
+        cout << "Invalid choice.\n";
+        return 0;
+    }
+
+    // Verify the file stream opened properly
+    if (!file) {
+        cout << "Could not open the file.\n";
+        return 1;
+    }
+
+    // Execute read or write operation
+    if (choice == "3") {
+        while (getline(file, text)) {
+            cout << text << '\n';
+        }
+        file.close();
+    } else {
+        file << text << '\n';
+        file.close();
+
+        if (file) {
+            cout << "Text saved successfully.\n";
+        } else {
+            cout << "Could not save the text.\n";
+        }
+    }
+
+    return 0;
+}
